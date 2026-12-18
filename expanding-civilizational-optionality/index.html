@@ -44,14 +44,8 @@ a.pdf{padding:0 5px}
 [data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;visibility:visible}
 #bar .l [data-tip]::after{left:0;transform:none}
 @media (hover:none){[data-tip]::after{display:none}}
-#prog{position:fixed;left:0;right:0;top:0;height:6px;display:flex;gap:4px;z-index:20;background:#0c1a33}
-#prog span{flex:1;height:6px;background:#1f3459;cursor:pointer;position:relative}
-#prog span i{position:absolute;left:0;top:0;bottom:0;width:0;background:#f0654a;transition:width .3s}
-#prog span:hover{background:#3a4f75}
-
-#prog [data-tip]::after{bottom:auto;top:14px}
-#prog span:first-child[data-tip]::after{left:8px;transform:none}
-#prog span:last-child[data-tip]::after{left:auto;right:8px;transform:none}
+#prog{position:fixed;left:0;right:0;top:0;height:6px;z-index:20;background:#1f3459}
+#prog i{display:block;height:100%;width:0;background:#f0654a;transition:width .3s}
 #gb,#mb{padding:0 5px} #gb svg,#mb svg{width:14px;height:14px} #mb .iv{display:none} body.present #mb .ip{display:none} body.present #mb .iv{display:block} #gb .is{display:none} body.grid #gb .ig{display:none} body.grid #gb .is{display:block}
 #grid{position:fixed;inset:6px 0 56px 0;overflow:auto;background:#0c1a33;padding:24px;display:none;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;align-content:start;z-index:3}
 body.grid #grid{display:grid} body.grid{overflow:hidden}
@@ -73,7 +67,7 @@ a.pdf svg{width:14px;height:14px}
 <div id="scroll"></div>
 <div id="grid"></div>
 <div id="stage"><img id="s" alt=""></div>
-<div id="prog"><span data-tip="01 Why now" data-k="0"><i></i></span><span data-tip="02 What’s missing" data-k="1"><i></i></span><span data-tip="03 A third way" data-k="2"><i></i></span><span data-tip="04 What ×CO builds" data-k="3"><i></i></span><span data-tip="05 In practice" data-k="4"><i></i></span><span data-tip="06 The capital platform" data-k="5"><i></i></span><span data-tip="07 An invitation" data-k="6"><i></i></span><span data-tip="Annex" data-k="7"><i></i></span></div>
+<div id="prog"><i></i></div>
 <div id="bar">
   <div class="l"><button id="gb" aria-label="All slides" data-tip="All slides"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg><svg class="is" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="1.5"/></svg></button><button id="mb" aria-label="Present" data-tip="Present"><svg class="ip" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4"/><path d="M8 21h8"/><path d="M10 8.5l4 1.5-4 1.5z" fill="currentColor"/></svg><svg class="iv" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="8" rx="1"/><rect x="5" y="13" width="14" height="8" rx="1"/></svg></button>
   <a class="b pdf" href="xCO_Expanding-Civilizational-Optionality_Dec-2026.pdf" download aria-label="Download PDF" data-tip="Download PDF"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></a><span class="disc" tabindex="0" role="button" aria-label="Disclaimer" aria-describedby="dtip"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10.5" fill="none" stroke="currentColor" stroke-width="1"/><line x1="11" y1="6.5" x2="11" y2="12" stroke="#f6f1e5" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="15.3" r="1.1" fill="#f6f1e5"/></svg><span id="dtip" role="tooltip"><b>Disclaimer.</b> This deck is for information only. It is not an offer of securities, nor financial, legal or tax advice, and all figures are indicative.</span></span></div>
@@ -87,12 +81,7 @@ let i=Math.min(N,Math.max(1,parseInt((location.hash||'').slice(1))||1)),present=
 const imgs=[];
 for(let k=1;k<=N;k++){const g=document.createElement('img');g.src=src(k);g.alt='Slide '+k;g.loading=k<=3?'eager':'lazy';g.decoding='async';
  g.onclick=()=>{i=k;setMode(true)};g.style.cursor='zoom-in';const w=document.createElement('div');w.className='sl';w.id='s'+k;w.append(g);sc.append(w);imgs.push(w);}
-const SEG=[null, null, null, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 7, 7, 7, 7, 7, 7, null];
-const segEls=[...document.querySelectorAll('#prog span')];
-function paintProg(){const a=SEG[i-1];segEls.forEach((e,k)=>{let w=0;
- if(i===N)w=100;else if(a!==null){if(k<a)w=100;else if(k===a){const s=SEG.indexOf(k),t=SEG.lastIndexOf(k);w=(i-s+1)/(t-s+1)*100}}
- e.firstChild.style.width=w+'%'})}
-segEls.forEach((e,k)=>e.onclick=()=>{const t=SEG.indexOf(k)+1;if(t>0){document.body.classList.remove('grid');i=t;present?go(t):imgs[t-1].scrollIntoView({block:'start'});label()}});
+function paintProg(){document.querySelector('#prog i').style.width=(i/N*100)+'%'}
 function label(){paintProg();n.textContent=i+' / '+N;try{history.replaceState(null,'',location.pathname+location.search+'#'+i)}catch(e){}}
 const io=new IntersectionObserver(es=>{if(present)return;let best=null;es.forEach(e=>{if(e.isIntersecting&&(!best||e.intersectionRatio>best.intersectionRatio))best=e});
  if(best){i=+best.target.id.slice(1);label();}},{threshold:[.6]});
