@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>×CO Master Deck · December 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Keeping futures open: building outcome infrastructure for a world of cascading risk. ×CO, Dark Matter Labs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="×CO Master Deck · December 2026">
+<meta property="og:description" content="Keeping futures open. Best viewed on a laptop or desktop.">
+<meta property="og:image" content="https://dark-matter-labs.github.io/xco-decks/master/2026-12-18/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:url" content="https://dark-matter-labs.github.io/xco-decks/master/2026-12-18/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"DM Mono";src:url(../../dmmono-400.woff2)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0c1a33;color:#f6f1e5;font-family:"DM Mono","Courier New",monospace;overflow:hidden}
+#stage{position:fixed;inset:0 0 56px 0;display:flex;align-items:center;justify-content:center;padding:16px}
+#stage img{max-width:100%;max-height:100%;aspect-ratio:16/9;box-shadow:0 8px 40px rgba(0,0,0,.35);background:#fcf7f4;user-select:none;-webkit-user-drag:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:13px;letter-spacing:.5px;background:#102242;border-top:1px solid #1f3459}
+#bar .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c6c1b0}
+button,a.b{font:inherit;color:#f6f1e5;background:none;border:1px solid #3a4f75;border-radius:4px;padding:7px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,a.b:hover{border-color:#f0654a}
+a.pdf{background:#f0654a;border-color:#f0654a;color:#102242}
+#n{min-width:64px;text-align:center}
+#grid{position:fixed;inset:0 0 56px 0;overflow:auto;background:#0c1a33;padding:24px;display:none;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+#grid.on{display:grid}
+#grid img{width:100%;aspect-ratio:16/9;cursor:pointer;border:2px solid transparent}
+#grid img.cur{border-color:#f0654a}
+#grid figure{margin:0;font-size:11px;color:#c6c1b0}
+.nav{position:fixed;top:0;bottom:56px;width:22%;cursor:pointer}
+#prev{left:0} #next{right:0}
+#hint{display:none;position:fixed;top:0;left:0;right:0;padding:8px 12px;font-size:12px;text-align:center;background:#f0654a;color:#102242}
+@media (max-width:700px){#bar .t{display:none} #bar{gap:8px;padding:0 10px} button,a.b{padding:7px 9px} #n{min-width:52px} .long{display:none}}
+@media (max-width:700px) and (orientation:portrait){#hint{display:block}}
+</style>
+</head>
+<body>
+<div id="hint">Best viewed on a laptop, or turn your phone sideways.</div>
+<div id="stage"><img id="s" src="slides/01.webp" alt="Slide 1"></div>
+<div class="nav" id="prev" aria-label="Previous slide"></div><div class="nav" id="next" aria-label="Next slide"></div>
+<div id="grid"></div>
+<div id="bar">
+  <button id="pb" aria-label="Previous">&larr;</button><span id="n">1 / 41</span><button id="nb" aria-label="Next">&rarr;</button>
+  <span class="t">×CO · Keeping futures open · Dark Matter Labs · December 2026 · For information only, figures indicative, not an offer of securities, nor financial, legal or tax advice</span>
+  <button id="gb">All<span class="long"> slides</span></button>
+  <a class="b pdf" href="xCO_Master-Deck_2026-12-18.pdf" download><span class="long">Download </span>PDF</a>
+</div>
+<script>
+const N=41,img=document.getElementById('s'),n=document.getElementById('n'),grid=document.getElementById('grid');
+const src=i=>'slides/'+String(i).padStart(2,'0')+'.webp';
+let i=Math.min(N,Math.max(1,parseInt(location.hash.slice(1))||1));
+function show(k){i=Math.min(N,Math.max(1,k));img.src=src(i);img.alt='Slide '+i;n.textContent=i+' / '+N;history.replaceState(null,'','#'+i);
+ [i+1,i+2].forEach(j=>{if(j<=N){const p=new Image();p.src=src(j);}});
+ grid.querySelectorAll('img').forEach((g,k)=>g.classList.toggle('cur',k+1===i));}
+for(let k=1;k<=N;k++){const f=document.createElement('figure'),g=document.createElement('img');g.loading='lazy';g.src=src(k);g.alt='Slide '+k;
+ g.onclick=()=>{show(k);grid.classList.remove('on');};f.append(g,document.createTextNode(String(k).padStart(2,'0')));grid.append(f);}
+document.getElementById('pb').onclick=document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('nb').onclick=document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('gb').onclick=()=>grid.classList.toggle('on');
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);else if(e.key==='Home')show(1);else if(e.key==='End')show(N);
+ else if(e.key==='g')grid.classList.toggle('on');else if(e.key==='Escape')grid.classList.remove('on');});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)show(d<0?i+1:i-1);x0=null;});
+show(i);
+</script>
+</body>
+</html>
