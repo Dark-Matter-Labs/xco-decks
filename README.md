@@ -6,6 +6,7 @@ Site: https://dark-matter-labs.github.io/xco-decks/
 ## Structure
 
 - `master/<YYYY-MM-DD>/` one release of the master deck. Never edit a release after it is shared. Make a new dated folder instead.
+- `expanding-civilizational-optionality/` is the clean address to share. It shows the newest release: when you add one, change its `<base href>` line to the new dated folder.
 - `master/latest/` redirects to the newest release. Update its two links when you add a release.
 - `<spin-off>/<YYYY-MM-DD>/` the same pattern for audience-specific decks, e.g. `qcf/2027-01-15/`.
 - Each release holds `index.html` (viewer), `slides/NN.webp`, `og.jpg` (link preview) and the PDF.
